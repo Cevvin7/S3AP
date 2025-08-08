@@ -276,15 +276,40 @@ class Spyro3World(World):
         useful_categories = [Spyro3ItemCategory.SPARX_POWERUP]
         data = self.item_name_to_id[name]
 
+        sunny_sheila_skipped = self.options.LogicSunnySheilaEarly.value and name == 'Moneybags Unlock - Sheila'
+        byrd_base_skipped = self.options.LogicByrdEarly.value and name == 'Moneybags Unlock - Sgt. Byrd'
+        bentley_outpost_skipped = self.options.LogicBentleyEarly.value and name == 'Moneybags Unlock - Bentley'
+        cloud_bellows_skipped = self.options.LogicCloudBackwards.value and name == 'Moneybags Unlock - Cloud Spires Bellows'
+        molten_thieves_skipped = self.options.LogicMoltenThievesNoMoneybags.value and name == 'Moneybags Unlock - Molten Crater Thieves Door'
+        spooky_door_skipped = self.options.LogicSpookyNoMoneybags.value and name == 'Moneybags Unlock - Spooky Swamp Door'
+        charmed_stairs_skipped = self.options.LogicCharmedNoMoneybags.value and name == 'Moneybags Unlock - Charmed Ridge Stairs'
+        crystal_bridge_skipped = self.options.LogicCrystalNoMoneybags.value and name == 'Moneybags Unlock - Crystal Islands Bridge'
+        desert_door_skipped = self.options.LogicDesertNoMoneybags.value and name == 'Moneybags Unlock - Desert Ruins Door'
+        frozen_cat_hockey_skipped = self.options.LogicFrozenCatHockeyNoMoneybags.value and name == 'Moneybags Unlock - Frozen Altars Cat Hockey Door'
+
+        moneybags_item_classification = (
+            sunny_sheila_skipped
+            or byrd_base_skipped
+            or bentley_outpost_skipped
+            or cloud_bellows_skipped
+            or molten_thieves_skipped
+            or spooky_door_skipped
+            or charmed_stairs_skipped
+            or crystal_bridge_skipped
+            or desert_door_skipped
+            or frozen_cat_hockey_skipped
+        )
+
         if name in key_item_names or item_dictionary[name].category == Spyro3ItemCategory.EGG \
-                or item_dictionary[name].category == Spyro3ItemCategory.EVENT \
-                or item_dictionary[name].category == Spyro3ItemCategory.MONEYBAGS \
-                or item_dictionary[name].category == Spyro3ItemCategory.SKILLPOINT_GOAL \
-                or item_dictionary[name].category == Spyro3ItemCategory.WORLD_KEY \
-                or self.options.enable_progressive_sparx_logic.value and name == 'Progressive Sparx Health Upgrade':
+            or item_dictionary[name].category == Spyro3ItemCategory.EVENT \
+            or (item_dictionary[name].category == Spyro3ItemCategory.MONEYBAGS and not moneybags_item_classification) \
+            or item_dictionary[name].category == Spyro3ItemCategory.SKILLPOINT_GOAL \
+            or item_dictionary[name].category == Spyro3ItemCategory.WORLD_KEY \
+            or self.options.enable_progressive_sparx_logic.value and name == 'Progressive Sparx Health Upgrade':
             item_classification = ItemClassification.progression
         elif item_dictionary[name].category in useful_categories \
-                or not self.options.enable_progressive_sparx_logic.value and name == 'Progressive Sparx Health Upgrade':
+            or not self.options.enable_progressive_sparx_logic.value and name == 'Progressive Sparx Health Upgrade' \
+            or moneybags_item_classification:
             item_classification = ItemClassification.useful
         elif item_dictionary[name].category == Spyro3ItemCategory.TRAP:
             item_classification = ItemClassification.trap
