@@ -276,16 +276,16 @@ class Spyro3World(World):
         useful_categories = [Spyro3ItemCategory.SPARX_POWERUP]
         data = self.item_name_to_id[name]
 
-        sunny_sheila_skipped = self.options.LogicSunnySheilaEarly.value and name == 'Moneybags Unlock - Sheila'
-        byrd_base_skipped = self.options.LogicByrdEarly.value and name == 'Moneybags Unlock - Sgt. Byrd'
-        bentley_outpost_skipped = self.options.LogicBentleyEarly.value and name == 'Moneybags Unlock - Bentley'
-        cloud_bellows_skipped = self.options.LogicCloudBackwards.value and name == 'Moneybags Unlock - Cloud Spires Bellows'
-        molten_thieves_skipped = self.options.LogicMoltenThievesNoMoneybags.value and name == 'Moneybags Unlock - Molten Crater Thieves Door'
-        spooky_door_skipped = self.options.LogicSpookyNoMoneybags.value and name == 'Moneybags Unlock - Spooky Swamp Door'
-        charmed_stairs_skipped = self.options.LogicCharmedNoMoneybags.value and name == 'Moneybags Unlock - Charmed Ridge Stairs'
-        crystal_bridge_skipped = self.options.LogicCrystalNoMoneybags.value and name == 'Moneybags Unlock - Crystal Islands Bridge'
-        desert_door_skipped = self.options.LogicDesertNoMoneybags.value and name == 'Moneybags Unlock - Desert Ruins Door'
-        frozen_cat_hockey_skipped = self.options.LogicFrozenCatHockeyNoMoneybags.value and name == 'Moneybags Unlock - Frozen Altars Cat Hockey Door'
+        sunny_sheila_skipped = self.options.logic_sunny_sheila_early.value and name == 'Moneybags Unlock - Sheila'
+        byrd_base_skipped = self.options.logic_byrd_early.value and name == 'Moneybags Unlock - Sgt. Byrd'
+        bentley_outpost_skipped = self.options.logic_bentley_early.value and name == 'Moneybags Unlock - Bentley'
+        cloud_bellows_skipped = self.options.logic_cloud_backwards.value and name == 'Moneybags Unlock - Cloud Spires Bellows'
+        molten_thieves_skipped = self.options.logic_molten_thieves_no_moneybags.value and name == 'Moneybags Unlock - Molten Crater Thieves Door'
+        spooky_door_skipped = self.options.logic_spooky_no_moneybags.value and name == 'Moneybags Unlock - Spooky Swamp Door'
+        charmed_stairs_skipped = self.options.logic_charmed_no_moneybags.value and name == 'Moneybags Unlock - Charmed Ridge Stairs'
+        crystal_bridge_skipped = self.options.logic_crystal_no_moneybags.value and name == 'Moneybags Unlock - Crystal Islands Bridge'
+        desert_door_skipped = self.options.logic_desert_no_moneybags.value and name == 'Moneybags Unlock - Desert Ruins Door'
+        frozen_cat_hockey_skipped = self.options.logic_frozen_cat_hockey_no_moneybags.value and name == 'Moneybags Unlock - Frozen Altars Cat Hockey Door'
 
         moneybags_item_classification = (
             sunny_sheila_skipped
